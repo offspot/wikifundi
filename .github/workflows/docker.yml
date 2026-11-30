@@ -9,53 +9,38 @@ on:
 jobs:
   build-and-push-en:
     name: Deploy wikifundi-en
-    runs-on: ubuntu-26.04
-    steps:
-      - uses: actions/checkout@v7
-      - name: Build and push wikifundi-en
-        uses: openzim/docker-publish-action@v10
-        with:
-          image-name: offspot/wikifundi-en
-          context: wikifundi-en
-          on-master: latest
-          restrict-to: offspot/wikifundi
-          registries: ghcr.io
-          credentials:
-            GHCRIO_USERNAME=${{ secrets.GHCR_USERNAME }}
-            GHCRIO_TOKEN=${{ secrets.GHCR_TOKEN }}
+    if: github.repository == 'offspot/wikifundi'
+    uses: openzim/overview/.github/workflows/docker-publish.yaml@v1
+    with:
+      image-name: offspot/wikifundi-en
+      context: wikifundi-en
+      on-main: latest
+    secrets:
+      ghcr_username: ${{ secrets.GHCR_USERNAME }}
+      ghcr_token: ${{ secrets.GHCR_TOKEN }}
 
   build-and-push-fr:
     name: Deploy wikifundi-fr
+    if: github.repository == 'offspot/wikifundi'
     needs: build-and-push-en
-    runs-on: ubuntu-26.04
-    steps:
-      - uses: actions/checkout@v7
-      - name: Build and push wikifundi-fr
-        uses: openzim/docker-publish-action@v10
-        with:
-          image-name: offspot/wikifundi-fr
-          context: wikifundi-fr
-          on-master: latest
-          restrict-to: offspot/wikifundi
-          registries: ghcr.io
-          credentials:
-            GHCRIO_USERNAME=${{ secrets.GHCR_USERNAME }}
-            GHCRIO_TOKEN=${{ secrets.GHCR_TOKEN }}
+    uses: openzim/overview/.github/workflows/docker-publish.yaml@v1
+    with:
+      image-name: offspot/wikifundi-fr
+      context: wikifundi-fr
+      on-main: latest
+    secrets:
+      ghcr_username: ${{ secrets.GHCR_USERNAME }}
+      ghcr_token: ${{ secrets.GHCR_TOKEN }}
 
   build-and-push-es:
     name: Deploy wikifundi-es
+    if: github.repository == 'offspot/wikifundi'
     needs: build-and-push-en
-    runs-on: ubuntu-26.04
-    steps:
-      - uses: actions/checkout@v7
-      - name: Build and push wikifundi-es
-        uses: openzim/docker-publish-action@v10
-        with:
-          image-name: offspot/wikifundi-es
-          context: wikifundi-es
-          on-master: latest
-          restrict-to: offspot/wikifundi
-          registries: ghcr.io
-          credentials:
-            GHCRIO_USERNAME=${{ secrets.GHCR_USERNAME }}
-            GHCRIO_TOKEN=${{ secrets.GHCR_TOKEN }}
+    uses: openzim/overview/.github/workflows/docker-publish.yaml@v1
+    with:
+      image-name: offspot/wikifundi-es
+      context: wikifundi-es
+      on-main: latest
+    secrets:
+      ghcr_username: ${{ secrets.GHCR_USERNAME }}
+      ghcr_token: ${{ secrets.GHCR_TOKEN }}
